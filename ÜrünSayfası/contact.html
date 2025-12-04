@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>İletişim - NANPROTEX</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* Contact Page */
+      .page-header {
+        margin-bottom: 32px;
+      }
+
+      .page-title {
+        font-size: 32px;
+        font-weight: 800;
+        margin: 0 0 8px;
+        color: var(--dark);
+      }
+
+      .page-subtitle {
+        font-size: 16px;
+        color: var(--muted);
+      }
+
+      .breadcrumb {
+        font-size: 13px;
+        color: var(--muted);
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+      }
+
+      .breadcrumb a {
+        color: var(--primary);
+        text-decoration: none;
+      }
+
+      .breadcrumb a:hover {
+        text-decoration: underline;
+      }
+
+      /* Contact Container */
+      .contact-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+        margin-bottom: 48px;
+      }
+
+      /* Contact Form */
+      .contact-form {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        padding: 32px;
+      }
+
+      .contact-form h2 {
+        font-size: 22px;
+        font-weight: 800;
+        margin: 0 0 24px;
+        color: var(--dark);
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: var(--dark);
+        font-size: 14px;
+      }
+
+      .form-group input,
+      .form-group textarea,
+      .form-group select {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: inherit;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus,
+      .form-group select:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(241, 104, 26, 0.1);
+      }
+
+      .form-group textarea {
+        resize: vertical;
+        min-height: 120px;
+      }
+
+      .form-actions {
+        display: flex;
+        gap: 12px;
+      }
+
+      .btn-submit {
+        flex: 1;
+        padding: 12px;
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 14px;
+      }
+
+      .btn-submit:hover {
+        background: var(--primary-700);
+      }
+
+      .btn-reset {
+        flex: 1;
+        padding: 12px;
+        background: transparent;
+        color: var(--primary);
+        border: 1px solid var(--primary);
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 14px;
+      }
+
+      .btn-reset:hover {
+        background: rgba(241, 104, 26, 0.05);
+      }
+
+      .form-message {
+        padding: 12px 16px;
+        border-radius: 8px;
+        margin-bottom: 16px;
+        font-size: 14px;
+        display: none;
+      }
+
+      .form-message.success {
+        background: #d4edda;
+        color: #155724;
+        display: block;
+      }
+
+      .form-message.error {
+        background: #f8d7da;
+        color: #721c24;
+        display: block;
+      }
+
+      /* Contact Info */
+      .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .info-card {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        padding: 24px;
+      }
+
+      .info-card h3 {
+        font-size: 18px;
+        font-weight: 800;
+        margin: 0 0 12px;
+        color: var(--dark);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .info-icon {
+        font-size: 24px;
+      }
+
+      .info-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .info-card a {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .info-card a:hover {
+        text-decoration: underline;
+      }
+
+      /* FAQ Section */
+      .faq-section {
+        margin-bottom: 48px;
+      }
+
+      .section-title {
+        font-size: 28px;
+        font-weight: 800;
+        margin: 0 0 24px;
+        color: var(--dark);
+      }
+
+      .faq-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      .faq-item {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+      }
+
+      .faq-header {
+        padding: 16px;
+        background: #f9f9f9;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 600;
+        font-size: 14px;
+        color: var(--dark);
+        user-select: none;
+      }
+
+      .faq-header:hover {
+        background: #f0f0f0;
+      }
+
+      .faq-toggle {
+        font-size: 18px;
+        transition: transform 0.3s ease;
+      }
+
+      .faq-item.active .faq-toggle {
+        transform: rotate(180deg);
+      }
+
+      .faq-content {
+        padding: 0 16px;
+        max-height: 0;
+        overflow: hidden;
+        transition: all 0.3s ease;
+      }
+
+      .faq-item.active .faq-content {
+        padding: 16px;
+        max-height: 500px;
+      }
+
+      .faq-content p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      /* Map Section */
+      .map-section {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+        margin-bottom: 48px;
+      }
+
+      .map-container {
+        height: 300px;
+        background: #f0f0f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--muted);
+      }
+
+      /* Responsive */
+      @media (max-width: 1024px) {
+        .contact-container {
+          grid-template-columns: 1fr;
+        }
+
+        .faq-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 620px) {
+        .page-title {
+          font-size: 24px;
+        }
+
+        .contact-form {
+          padding: 20px;
+        }
+
+        .form-actions {
+          flex-direction: column;
+        }
+
+        .faq-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container top">
+        <div class="brand">
+          <a href="home.html" class="logo">NANPROTEX</a>
+          <span class="tag">Güvenilir Tekstil</span>
+        </div>
+
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+        <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">
+          <span></span>
+        </label>
+
+        <nav class="main-nav">
+          <ul>
+            <li><a href="home.html">Anasayfa</a></li>
+            <li><a href="products.html">Ürünler</a></li>
+            <li><a href="products.html?category=erkek">Erkek</a></li>
+            <li><a href="products.html?category=kadin">Kadın</a></li>
+            <li><a href="products.html?category=cocuk">Çocuk</a></li>
+            <li><a href="contact.html">İletişim</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <form class="search" action="products.html" method="get" role="search">
+            <input type="search" name="q" placeholder="Ürün ara..." />
+          </form>
+          <div class="links">
+            <a href="account.html" class="link">Hesabım</a>
+            <a href="cart.html" class="link">Sepet<span class="badge" id="cartBadge">0</span></a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="page-header">
+        <h1 class="page-title">İletişim</h1>
+        <p class="page-subtitle">Sorularınız veya önerileriniz için bize ulaşın</p>
+        <div class="breadcrumb">
+          <a href="home.html">Anasayfa</a>
+          <span>/</span>
+          <span>İletişim</span>
+        </div>
+      </div>
+
+      <!-- Contact Container -->
+      <div class="contact-container">
+        <!-- Contact Form -->
+        <section class="contact-form">
+          <h2>İletişim Formu</h2>
+          <div class="form-message" id="formMessage"></div>
+
+          <form onsubmit="submitForm(event)">
+            <div class="form-group">
+              <label for="name">Adınız *</label>
+              <input type="text" id="name" name="name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">E-posta Adresi *</label>
+              <input type="email" id="email" name="email" required />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Telefon Numarası</label>
+              <input type="tel" id="phone" name="phone" />
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Konu *</label>
+              <select id="subject" name="subject" required>
+                <option value="">Seçiniz...</option>
+                <option value="order">Sipariş Sorunu</option>
+                <option value="product">Ürün Sorgusu</option>
+                <option value="return">İade & Değişim</option>
+                <option value="feedback">Geri Bildirim</option>
+                <option value="other">Diğer</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Mesaj *</label>
+              <textarea id="message" name="message" required></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-submit">Gönder</button>
+              <button type="reset" class="btn-reset">Temizle</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Contact Info -->
+        <section class="contact-info">
+          <div class="info-card">
+            <h3>
+              <span class="info-icon">📍</span>
+              Adres
+            </h3>
+            <p>
+              NANPROTEX Tekstil A.Ş.<br />
+              İnönü Caddesi, No: 123<br />
+              34000 İstanbul, TURKEY
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h3>
+              <span class="info-icon">☎️</span>
+              Telefon
+            </h3>
+            <p>
+              <strong>Müşteri Hizmetleri:</strong><br />
+              <a href="tel:+902121234567">+90 (212) 123 45 67</a><br />
+              <strong>Pazarlama:</strong><br />
+              <a href="tel:+902121234568">+90 (212) 123 45 68</a>
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h3>
+              <span class="info-icon">✉️</span>
+              E-posta
+            </h3>
+            <p>
+              <strong>Genel:</strong><br />
+              <a href="mailto:info@nanprotex.com">info@nanprotex.com</a><br />
+              <strong>Müşteri Hizmetleri:</strong><br />
+              <a href="mailto:support@nanprotex.com">support@nanprotex.com</a>
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h3>
+              <span class="info-icon">🕐</span>
+              Çalışma Saatleri
+            </h3>
+            <p>
+              <strong>Pazartesi - Cuma:</strong><br />
+              09:00 - 18:00<br />
+              <strong>Cumartesi:</strong><br />
+              10:00 - 16:00<br />
+              <strong>Pazar:</strong><br />
+              Kapalı
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Map -->
+      <section class="map-section">
+        <div class="map-container">
+          📍 Google Maps burada gösterilir
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="faq-section">
+        <h2 class="section-title">Sık Sorulan Sorular</h2>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <div class="faq-header" onclick="toggleFaq(this)">
+              <span>Kargo ne kadar sürede geliyor?</span>
+              <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-content">
+              <p>Türkiye'nin her yerine 2-3 iş günü içinde teslim yapıyoruz. İstanbul için aynı gün veya ertesi gün teslim seçeneği de mevcuttur.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-header" onclick="toggleFaq(this)">
+              <span>Ürünleri döndürebilir miyim?</span>
+              <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-content">
+              <p>Evet, 30 gün içinde ücretsiz iade ve değişim yapabilirsiniz. Ürün orijinal ambalajında ve etiketi takılı olmalıdır.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-header" onclick="toggleFaq(this)">
+              <span>Hangi ödeme yöntemlerini kabul ediyorsunuz?</span>
+              <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-content">
+              <p>Kredi kartı, banka transferi, e-cüzdan ve kapıda ödeme seçenekleri mevcuttur. SSL güvenliği ile korunmaktadır.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-header" onclick="toggleFaq(this)">
+              <span>Ürünler orijinal midir?</span>
+              <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-content">
+              <p>Evet, tüm ürünlerimiz orijinal ve yetkili distribütörlerden alınmıştır. Her ürüne garantili satış yapıyoruz.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-header" onclick="toggleFaq(this)">
+              <span>Toplu sipariş yapabilir miyim?</span>
+              <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-content">
+              <p>Evet, 50+ adet sipariş için özel fiyat teklifi verebiliriz. Lütfen support@nanprotex.com adresinden iletişime geçin.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-header" onclick="toggleFaq(this)">
+              <span>Gizlilik politikanız nedir?</span>
+              <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-content">
+              <p>Sizin kişisel verileriniz bizim için çok önemlidir. Verileriniz sadece sipariş işlemleri için kullanılır ve hiçbir üçüncü tarafa paylaşılmaz.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="col">
+          <h4>Hakkımızda</h4>
+          <p class="muted">NANPROTEX, 30 yıldır kaliteli ve dayanıklı tekstil ürünleriyle müşteri memnuniyetini ön planda tutmuştur.</p>
+        </div>
+        <div class="col">
+          <h4>Müşteri Hizmetleri</h4>
+          <ul>
+            <li><a href="#">S.S.S.</a></li>
+            <li><a href="contact.html">İletişim</a></li>
+            <li><a href="#">İade & Değişim</a></li>
+            <li><a href="#">Kargo Bilgileri</a></li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Bilgi</h4>
+          <ul>
+            <li><a href="privacy.html">Gizlilik Politikası</a></li>
+            <li><a href="terms.html">Kullanım Koşulları</a></li>
+            <li><a href="cookies.html">Cookie Politikası</a></li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Sosyal Medya</h4>
+          <ul>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <small class="muted">© 2025 NANPROTEX. Tüm hakları saklıdır.</small>
+        <small class="muted">KVKK Uyumlu • SSL Korumalı</small>
+      </div>
+    </footer>
+
+    <script>
+      function submitForm(event) {
+        event.preventDefault();
+        const formMessage = document.getElementById('formMessage');
+        formMessage.textContent = '';
+        formMessage.className = 'form-message';
+        const formData = {
+          name: document.getElementById('name').value.trim(),
+          email: document.getElementById('email').value.trim(),
+          phone: document.getElementById('phone').value.trim(),
+          subject: document.getElementById('subject').value.trim(),
+          message: document.getElementById('message').value.trim()
+        };
+        // Basit validasyon
+        if (!formData.name || !formData.email || !formData.message) {
+          formMessage.textContent = 'İsim, e-posta ve mesaj alanları zorunludur.';
+          formMessage.className = 'form-message error';
+          return;
+        }
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(formData.email)) {
+          formMessage.textContent = 'Geçerli bir e-posta giriniz.';
+          formMessage.className = 'form-message error';
+          return;
+        }
+        fetch('http://localhost:5000/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(formData)
+        })
+          .then(res => res.json())
+          .then(data => {
+            if (data.success || data.message === 'Mesajınız başarıyla gönderildi!') {
+              formMessage.textContent = 'Mesajınız başarıyla gönderildi! En kısa zamanda size dönüş yapacağız.';
+              formMessage.className = 'form-message success';
+              event.target.reset();
+            } else {
+              formMessage.textContent = data.message || 'Mesaj gönderilemedi.';
+              formMessage.className = 'form-message error';
+            }
+          })
+          .catch(() => {
+            formMessage.textContent = 'Sunucuya bağlanılamadı.';
+            formMessage.className = 'form-message error';
+          });
+        setTimeout(() => {
+          formMessage.className = 'form-message';
+        }, 5000);
+      }
+
+      function toggleFaq(header) {
+        const faqItem = header.parentElement;
+        faqItem.classList.toggle('active');
+      }
+
+      function updateCartBadge() {
+        const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+        document.getElementById('cartBadge').textContent = count;
+      }
+
+      window.addEventListener('DOMContentLoaded', updateCartBadge);
+    </script>
+
+    <!-- Cookie Consent Manager -->
+    <script src="cookie-consent.js"></script>
+  </body>
+</html>

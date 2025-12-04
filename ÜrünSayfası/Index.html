@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NANPROTEX - Ürün Sayfası</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container top">
+        <div class="brand">
+          <a href="#" class="logo">NANPROTEX</a>
+          <span class="tag">Güvenilir Tekstil</span>
+        </div>
+
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+        <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">
+          <span></span>
+        </label>
+
+        <nav class="main-nav">
+          <ul>
+            <li><a href="#">Anasayfa</a></li>
+            <li><a href="#">Yeni Gelenler</a></li>
+            <li><a href="#">Erkek</a></li>
+            <li><a href="#">Kadın</a></li>
+            <li><a href="#">Çocuk</a></li>
+            <li><a href="#">İndirim</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <form class="search" action="#" method="get" role="search">
+            <input type="search" name="q" placeholder="Ürün, kategori veya marka ara..." />
+          </form>
+          <div class="links">
+            <a href="#" class="link">Hesabım</a>
+            <a href="#" class="link">Sepet<span class="badge">2</span></a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container product-page">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <div class="breadcrumb">
+          <a href="#">Anasayfa</a> > <a href="#">Tekstil</a> > <a href="#">Erkek</a> > <strong id="breadcrumbProduct">Premium Pamuk Tişört</strong>
+        </div>
+        <a href="admin.html" style="padding: 8px 16px; background: var(--primary); color: #fff; text-decoration: none; border-radius: 8px; font-size: 12px; font-weight: 600;">⚙️ Admin Paneli</a>
+      </div>
+
+      <div class="product-container">
+        <!-- Ürün Görseli -->
+        <div class="product-gallery">
+          <div class="main-image">
+            <img id="mainProductImage" src="https://via.placeholder.com/500x500?text=Premium+Cotton+T-Shirt" alt="Premium Pamuk Tişört" />
+          </div>
+          <div class="gallery-thumbs">
+            <img src="https://via.placeholder.com/80x80?text=Görsel+1" alt="Görsel 1" />
+            <img src="https://via.placeholder.com/80x80?text=Görsel+2" alt="Görsel 2" />
+            <img src="https://via.placeholder.com/80x80?text=Görsel+3" alt="Görsel 3" />
+            <img src="https://via.placeholder.com/80x80?text=Görsel+4" alt="Görsel 4" />
+          </div>
+        </div>
+
+        <!-- Ürün Detayları -->
+        <div class="product-details">
+          <h1 id="productTitle">Premium Pamuk Tişört</h1>
+          <p class="brand" id="productBrandText">NANPROTEX Collection</p>
+          
+          <!-- Değerlendirme -->
+          <div class="rating">
+            <div class="stars" id="productStars">★★★★★</div>
+            <span class="rating-count" id="productRatingCount">(248 değerlendirme)</span>
+          </div>
+
+          <!-- Fiyat -->
+          <div class="price-section">
+            <span class="original-price" id="productOldPrice">₺299,99</span>
+            <span class="current-price" id="productNewPrice">₺199,99</span>
+            <span class="discount" id="productDiscountBadge">-33%</span>
+          </div>
+
+          <!-- Açıklama -->
+          <div class="description">
+            <p id="productDescText">Yüksek kaliteli %100 pamuktan üretilen bu premium tişört, konforlu ve dayanıklı olup günlük kullanıma idealdir. Cilt dostu kumaş, nefes aldırabilen yapısı ve minimalist tasarımı ile her türlü etkinliğe uygun.</p>
+          </div>
+
+          <!-- Seçenekler: Renk -->
+          <div class="options">
+            <div class="option-group">
+              <label>Renk Seçin:</label>
+              <div class="color-options">
+                <button class="color-btn active" style="background-color:#1f1f1f;" title="Siyah"></button>
+                <button class="color-btn" style="background-color:#ffffff; border: 2px solid #ddd;" title="Beyaz"></button>
+                <button class="color-btn" style="background-color:#0d6efd;" title="Mavi"></button>
+                <button class="color-btn" style="background-color:#ff6b6b;" title="Kırmızı"></button>
+                <button class="color-btn" style="background-color:#f1681a;" title="Turuncu"></button>
+              </div>
+            </div>
+
+            <!-- Seçenekler: Beden -->
+            <div class="option-group">
+              <label>Beden Seçin:</label>
+              <div class="size-options">
+                <button class="size-btn">XS</button>
+                <button class="size-btn active">S</button>
+                <button class="size-btn">M</button>
+                <button class="size-btn">L</button>
+                <button class="size-btn">XL</button>
+                <button class="size-btn">XXL</button>
+              </div>
+            </div>
+
+            <!-- Seçenekler: Miktar -->
+            <div class="option-group">
+              <label>Miktar:</label>
+              <div class="quantity">
+                <button class="qty-btn">−</button>
+                <input type="number" value="1" min="1" />
+                <button class="qty-btn">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Butonlar -->
+          <div class="action-buttons">
+            <button class="btn btn-primary btn-large">Sepete Ekle</button>
+            <button class="btn btn-secondary btn-large">❤ İstek Listesine Ekle</button>
+          </div>
+
+          <!-- Kargo & İade -->
+          <div class="shipping-info">
+            <div class="info-item">
+              <span class="icon">🚚</span>
+              <div>
+                <strong>Hızlı Kargo</strong>
+                <p>2-3 iş günü içinde teslim</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <span class="icon">🔄</span>
+              <div>
+                <strong>Kolay İade</strong>
+                <p>30 gün içinde ücretsiz iade</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <span class="icon">🛡️</span>
+              <div>
+                <strong>Güvenli Ödeme</strong>
+                <p>SSL ile korunan işlem</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ürün Özellikleri -->
+      <section class="product-specs">
+        <h2>Ürün Özellikleri</h2>
+        <table class="specs-table">
+          <tr>
+            <td>Malzeme</td>
+            <td id="specMaterial">%100 Organik Pamuk</td>
+          </tr>
+          <tr>
+            <td>Ağırlık</td>
+            <td id="specWeight">180 g/m²</td>
+          </tr>
+          <tr>
+            <td>Boyutlar</td>
+            <td id="specSizes">XS - XXL</td>
+          </tr>
+          <tr>
+            <td>Renk Çeşidi</td>
+            <td id="specColorCount">5 renk</td>
+          </tr>
+          <tr>
+            <td>Bakım</td>
+            <td id="specCare">30°C'de yıkayın, ütüleyebilir</td>
+          </tr>
+        </table>
+      </section>
+
+      <!-- Müşteri Yorumları -->
+      <section class="customer-reviews">
+        <h2>Müşteri Yorumları</h2>
+        <div class="review-item">
+          <div class="review-header">
+            <div>
+              <strong>Ahmet K.</strong>
+              <div class="stars">★★★★★</div>
+            </div>
+            <span class="review-date">5 gün önce</span>
+          </div>
+          <p class="review-text">Harika kalite ve hızlı kargo! Tişört çok rahat ve sağlam. Tavsiye ederim.</p>
+        </div>
+        <div class="review-item">
+          <div class="review-header">
+            <div>
+              <strong>Fatma Y.</strong>
+              <div class="stars">★★★★☆</div>
+            </div>
+            <span class="review-date">1 hafta önce</span>
+          </div>
+          <p class="review-text">Ürün beklentilerimi karşıladı. Sadece renk seçeneği daha geniş olabilirdi.</p>
+        </div>
+        <div class="review-item">
+          <div class="review-header">
+            <div>
+              <strong>Mehmet A.</strong>
+              <div class="stars">★★★★★</div>
+            </div>
+            <span class="review-date">2 hafta önce</span>
+          </div>
+          <p class="review-text">En iyisi! Fiyat-kalite oranı mükemmel. Birkaç tane daha aldım.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="col">
+          <h4>Hakkımızda</h4>
+          <p class="muted">NANPROTEX, dayanıklı ve kaliteli tekstil ürünleri sunar.</p>
+        </div>
+        <div class="col">
+          <h4>Müşteri Hizmetleri</h4>
+          <ul>
+            <li><a href="#">S.S.S.</a></li>
+            <li><a href="#">İade & Değişim</a></li>
+            <li><a href="#">Kargo</a></li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Bilgi</h4>
+          <ul>
+            <li><a href="privacy.html">Gizlilik</a></li>
+            <li><a href="terms.html">Kullanım Koşulları</a></li>
+            <li><a href="cookies.html">Cookie Politikası</a></li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Bizi Takip Edin</h4>
+          <ul class="social">
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <small class="muted">© 2025 NANPROTEX. Tüm hakları saklıdır.</small>
+        <small class="muted">KVKK Uyumlu • SSL Korumalı</small>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<script>
+  // Sayfa yüklendiğinde admin panelinden kaydedilmiş verileri yükle
+  function loadProductDataFromStorage() {
+    const saved = localStorage.getItem('productData');
+    if (saved) {
+      const data = JSON.parse(saved);
+      
+      // Ürün bilgilerini güncelle
+      document.getElementById('productTitle').textContent = data.name || 'Premium Pamuk Tişört';
+      document.getElementById('breadcrumbProduct').textContent = data.name || 'Premium Pamuk Tişört';
+      document.getElementById('productBrandText').textContent = data.brand || 'NANPROTEX Collection';
+      document.getElementById('productDescText').textContent = data.description || 'Yüksek kaliteli %100 pamuktan üretilen bu premium tişört...';
+      
+      // Fiyatları güncelle
+      const oldPrice = parseFloat(data.originalPrice) || 299.99;
+      const newPrice = parseFloat(data.currentPrice) || 199.99;
+      const discount = Math.round(((oldPrice - newPrice) / oldPrice) * 100);
+      
+      document.getElementById('productOldPrice').textContent = `₺${oldPrice.toLocaleString('tr-TR', { minimumFractionDigits: 2 })}`;
+      document.getElementById('productNewPrice').textContent = `₺${newPrice.toLocaleString('tr-TR', { minimumFractionDigits: 2 })}`;
+      document.getElementById('productDiscountBadge').textContent = discount > 0 ? `-${discount}%` : '';
+      
+      // Değerlendirmeyi güncelle
+      const rating = parseFloat(data.rating) || 5;
+      const reviewCount = data.reviewCount || 248;
+      const stars = '★'.repeat(Math.floor(rating)) + (rating % 1 ? '☆' : '');
+      document.getElementById('productStars').textContent = stars;
+      document.getElementById('productRatingCount').textContent = `(${reviewCount} değerlendirme)`;
+      
+      // Ürün resmini güncelle
+      if (data.image) {
+        document.getElementById('mainProductImage').src = data.image;
+      }
+      
+      // Özellikleri güncelle
+      document.getElementById('specMaterial').textContent = data.material || '%100 Organik Pamuk';
+      document.getElementById('specWeight').textContent = data.weight || '180 g/m²';
+      document.getElementById('specCare').textContent = data.care || '30°C\'de yıkayın, ütüleyebilir';
+    }
+    
+    // Renkleri ve bedenleri yükle
+    loadColorsAndSizes();
+  }
+
+  function loadColorsAndSizes() {
+    const savedColors = localStorage.getItem('productColors');
+    const savedSizes = localStorage.getItem('productSizes');
+    
+    if (savedColors) {
+      const colors = JSON.parse(savedColors);
+      const colorOptionsDiv = document.querySelector('.color-options');
+      if (colorOptionsDiv) {
+        colorOptionsDiv.innerHTML = colors.map(color => 
+          `<button class="color-btn" style="background-color:${color.hex};" title="${color.name}"></button>`
+        ).join('');
+      }
+    }
+    
+    if (savedSizes) {
+      const sizes = JSON.parse(savedSizes);
+      const sizeOptionsDiv = document.querySelector('.size-options');
+      if (sizeOptionsDiv) {
+        sizeOptionsDiv.innerHTML = sizes.map(size => 
+          `<button class="size-btn">${size}</button>`
+        ).join('');
+      }
+      
+      // Bedenler özelliğini güncelle
+      const specSizes = document.getElementById('specSizes');
+      if (specSizes) {
+        specSizes.textContent = sizes.join(' - ');
+      }
+    }
+    
+    if (savedColors) {
+      const colors = JSON.parse(savedColors);
+      const specColorCount = document.getElementById('specColorCount');
+      if (specColorCount) {
+        specColorCount.textContent = `${colors.length} renk`;
+      }
+    }
+  }
+
+  // Sayfa yüklendiğinde verileri getir
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', loadProductDataFromStorage);
+  } else {
+    loadProductDataFromStorage();
+  }
+
+  // Storage değişikliklerini dinle (başka tablica açılırsa güncellensin)
+  window.addEventListener('storage', loadProductDataFromStorage);
+</script>
+
+      
+    </style>
+  </head>
+  <body>
+
+
+    <script>
+      // Basit mobil menü toggle
+      const menuToggle = document.getElementById('menuToggle');
+      const mainNav = document.getElementById('mainNav');
+      menuToggle && menuToggle.addEventListener('click', ()=>{
+        if(getComputedStyle(mainNav).display === 'none'){
+          mainNav.style.display = 'flex';
+          mainNav.style.flexDirection = 'column';
+          mainNav.style.gap = '6px';
+        } else {
+          mainNav.style.display = 'none';
+        }
+      });
+
+      // Örnek: sepet sayısını güncelle (demo)
+      document.getElementById('cartCount').textContent = '2';
+    </script>
+  </body>
+</html>

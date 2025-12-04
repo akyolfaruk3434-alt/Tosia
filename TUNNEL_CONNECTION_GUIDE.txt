@@ -1,0 +1,108 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║              🔗 NANPROTEX BACKEND TÜNELİ - BAĞLANTI BİLGİSİ 🔗           ║
+║                                                                            ║
+║                          ARKADAŞa GÖNDER!                                ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+📍 BAĞLANACAĞI URL:
+═════════════════════════════════════════════════════════════════════════════
+
+   https://early-apples-give.loca.lt
+
+Bu URL'yi tarayıcına yapıştır ve Enter'a bas!
+
+════════════════════════════════════════════════════════════════════════════
+
+🔐 GİRİŞ BİLGİLERİ (Backend API için):
+═════════════════════════════════════════════════════════════════════════════
+
+Admin Hesabı:
+  📧 Email: admin@nanprotex.com
+  🔑 Password: admin123
+
+Regular User Test Hesabı:
+  📧 Email: user@example.com
+  🔑 Password: password123
+
+════════════════════════════════════════════════════════════════════════════
+
+🧪 TEST EDEBİLECEKLERİ:
+═════════════════════════════════════════════════════════════════════════════
+
+1. Health Check (Server Çalışıyor mu?):
+   https://early-apples-give.loca.lt/api/health
+
+2. Ürünleri Listele:
+   https://early-apples-give.loca.lt/api/products
+
+3. API Dokümantasyonu (Tüm endpoints):
+   https://early-apples-give.loca.lt/api/docs
+
+4. Root Endpoint:
+   https://early-apples-give.loca.lt
+
+════════════════════════════════════════════════════════════════════════════
+
+🔑 API İŞLEMLERİ (cURL örnekleri):
+═════════════════════════════════════════════════════════════════════════════
+
+1. Login:
+curl -X POST https://early-apples-give.loca.lt/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"admin@nanprotex.com","password":"admin123"}'
+
+2. Ürünleri Al:
+curl https://early-apples-give.loca.lt/api/products
+
+3. Belirli Ürünü Al:
+curl https://early-apples-give.loca.lt/api/products/1
+
+4. Sepete Ekle (İlk login yap ve token al):
+curl -X POST https://early-apples-give.loca.lt/api/cart \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer [TOKEN_BURAYA]" \
+  -d '{"productId":"1","quantity":1}'
+
+════════════════════════════════════════════════════════════════════════════
+
+⚠️  ÖNEMLİ NOTLAR:
+═════════════════════════════════════════════════════════════════════════════
+
+✓ Bu tünel Session'a bağlı (24 saat sonra kapanır)
+✓ Terminal açık kaldığı sürece aktif
+✓ HTTPS = Güvenli bağlantı
+✓ Backend API'si tamamen fonksiyonel
+✓ Tüm endpoints aktif ve test edilebilir
+
+════════════════════════════════════════════════════════════════════════════
+
+🔄 TÜNEL KAPANIYOR Diye BİLDİRİM ALDIYSAN:
+═════════════════════════════════════════════════════════════════════════════
+
+Yeni URL al:
+  Terminal'de: lt --port 5000
+  
+Yeni URL arkadaşa gönder!
+
+════════════════════════════════════════════════════════════════════════════
+
+📱 POSTMAN'da TEST:
+═════════════════════════════════════════════════════════════════════════════
+
+1. Postman'ı aç
+2. New Request oluştur
+3. Method: GET
+4. URL: https://early-apples-give.loca.lt/api/products
+5. Send'e tıkla
+
+Ürün listesi JSON olarak gelen!
+
+════════════════════════════════════════════════════════════════════════════
+
+✅ TÜM HAZIR! ARKADAŞ HEMEn BAĞLANSIN!
+
+URL: https://early-apples-give.loca.lt
+
+════════════════════════════════════════════════════════════════════════════

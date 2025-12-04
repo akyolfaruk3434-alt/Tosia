@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title id="pageTitle">Ürün Detayları - NANPROTEX</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .product-detail-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        padding: 40px 0;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .product-images {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .product-main-image {
+        width: 100%;
+        aspect-ratio: 1;
+        background: #f5f5f5;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 120px;
+      }
+
+      .product-thumbnail-list {
+        display: flex;
+        gap: 12px;
+      }
+
+      .product-thumbnail {
+        width: 80px;
+        height: 80px;
+        background: #f5f5f5;
+        border-radius: 8px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 40px;
+        border: 2px solid transparent;
+        transition: all 0.3s;
+      }
+
+      .product-thumbnail:hover,
+      .product-thumbnail.active {
+        border-color: var(--primary);
+      }
+
+      .product-info {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .product-breadcrumb {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .product-breadcrumb a {
+        color: var(--primary);
+        text-decoration: none;
+      }
+
+      .product-name {
+        font-size: 32px;
+        font-weight: 800;
+        color: var(--dark);
+      }
+
+      .product-rating {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 14px;
+      }
+
+      .product-rating .stars {
+        color: #ffc107;
+      }
+
+      .product-rating .reviews {
+        color: var(--muted);
+      }
+
+      .product-price {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 24px;
+        font-weight: 700;
+      }
+
+      .product-price .current {
+        color: var(--primary);
+      }
+
+      .product-price .original {
+        color: var(--muted);
+        text-decoration: line-through;
+      }
+
+      .product-description {
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .product-details {
+        background: #f9f9f9;
+        padding: 20px;
+        border-radius: 8px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .detail-item {
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .detail-item strong {
+        color: var(--dark);
+      }
+
+      .detail-item span {
+        color: var(--muted);
+      }
+
+      .product-quantity {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .quantity-input {
+        display: flex;
+        align-items: center;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        overflow: hidden;
+      }
+
+      .quantity-input button {
+        background: #f5f5f5;
+        border: none;
+        padding: 8px 12px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      .quantity-input button:hover {
+        background: #eee;
+      }
+
+      .quantity-input input {
+        border: none;
+        width: 50px;
+        text-align: center;
+        font-size: 16px;
+      }
+
+      .product-actions {
+        display: flex;
+        gap: 12px;
+      }
+
+      .btn-add-cart {
+        flex: 1;
+        padding: 14px;
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .btn-add-cart:hover {
+        background: var(--primary-dark);
+      }
+
+      .btn-add-wishlist {
+        padding: 14px 24px;
+        background: #fff;
+        color: var(--primary);
+        border: 2px solid var(--primary);
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .btn-add-wishlist:hover {
+        background: var(--primary);
+        color: #fff;
+      }
+
+      .reviews-section {
+        margin-top: 60px;
+        border-top: 1px solid #eee;
+        padding-top: 40px;
+      }
+
+      .reviews-title {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 30px;
+      }
+
+      .reviews-list {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .review-item {
+        padding: 20px;
+        background: #f9f9f9;
+        border-radius: 8px;
+      }
+
+      .review-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+
+      .review-author {
+        font-weight: 600;
+        color: var(--dark);
+      }
+
+      .review-rating {
+        color: #ffc107;
+      }
+
+      .review-date {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .review-text {
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      @media (max-width: 768px) {
+        .product-detail-container {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+
+        .product-name {
+          font-size: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="navbar-container">
+        <div class="navbar-brand">
+          <a href="/">🛍️ NANPROTEX</a>
+        </div>
+        <ul class="navbar-menu">
+          <li><a href="home.html">Anasayfa</a></li>
+          <li><a href="products.html">Ürünler</a></li>
+          <li><a href="contact.html">İletişim</a></li>
+          <li><a href="account.html" id="accountLink">Hesabım</a></li>
+          <li><a href="cart.html" class="cart-link">🛒 Sepet <span id="cartBadge" class="badge"></span></a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Product Detail -->
+    <div style="max-width: 1200px; margin: 0 auto; padding: 20px;">
+      <div class="product-detail-container">
+        <!-- Images -->
+        <div class="product-images">
+          <div class="product-main-image" id="mainImage">🛍️</div>
+          <div class="product-thumbnail-list" id="thumbnailList"></div>
+        </div>
+
+        <!-- Info -->
+        <div class="product-info">
+          <div class="product-breadcrumb">
+            <a href="/">Anasayfa</a> / <a href="products.html">Ürünler</a> / <span id="categoryBreadcrumb">Ürün</span>
+          </div>
+
+          <h1 class="product-name" id="productName">Ürün Yükleniyor...</h1>
+
+          <div class="product-rating">
+            <span class="stars" id="productRating">★★★★★</span>
+            <span class="reviews" id="reviewCount">(0 yorum)</span>
+          </div>
+
+          <div class="product-price">
+            <span class="original" id="originalPrice"></span>
+            <span class="current">₺<span id="productPrice">0</span></span>
+          </div>
+
+          <p class="product-description" id="productDescription">Ürün açıklaması yükleniyor...</p>
+
+          <div class="product-details">
+            <div class="detail-item">
+              <strong>Kategori:</strong>
+              <span id="categoryDetail">-</span>
+            </div>
+            <div class="detail-item">
+              <strong>Stok:</strong>
+              <span id="stockDetail">-</span>
+            </div>
+            <div class="detail-item">
+              <strong>SKU:</strong>
+              <span id="skuDetail">-</span>
+            </div>
+            <div class="detail-item">
+              <strong>Durum:</strong>
+              <span id="statusDetail">Stokta</span>
+            </div>
+          </div>
+
+          <div class="product-quantity">
+            <label>Miktar:</label>
+            <div class="quantity-input">
+              <button onclick="decreaseQuantity()">-</button>
+              <input type="number" id="quantityInput" value="1" min="1" max="10">
+              <button onclick="increaseQuantity()">+</button>
+            </div>
+          </div>
+
+          <div class="product-actions">
+            <button class="btn-add-cart" onclick="addToCartDetail()">Sepete Ekle</button>
+            <button class="btn-add-wishlist" onclick="addToWishlist()">❤️ Favorilere Ekle</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reviews Section -->
+      <div class="reviews-section">
+        <h2 class="reviews-title">Müşteri Yorumları</h2>
+        <div class="reviews-list" id="reviewsList">
+          <p style="text-align: center; color: var(--muted);">Henüz yorum yapılmamış</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>&copy; 2024 NANPROTEX. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <script>
+      let currentProduct = null;
+      let quantity = 1;
+
+      // Get product ID from URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const productId = urlParams.get('id');
+
+      // Load product details
+      async function loadProductDetail() {
+        if (!productId) {
+          document.getElementById('productName').textContent = 'Ürün bulunamadı';
+          return;
+        }
+
+        try {
+          const response = await fetch(`http://localhost:5000/api/products/${productId}`);
+          const data = await response.json();
+          currentProduct = data.product || data;
+          // Ensure currentProduct has id field for cart operations
+          if (!currentProduct.id && currentProduct._id) {
+            currentProduct.id = currentProduct._id;
+          }
+
+          if (!currentProduct || !currentProduct.name) {
+            document.getElementById('productName').textContent = 'Ürün yüklenemedi';
+            return;
+          }
+
+          // Update page
+          document.title = currentProduct.name + ' - NANPROTEX';
+          document.getElementById('pageTitle').textContent = currentProduct.name + ' - NANPROTEX';
+          
+          document.getElementById('productName').textContent = currentProduct.name;
+          document.getElementById('productPrice').textContent = currentProduct.price;
+          document.getElementById('originalPrice').textContent = '₺' + (currentProduct.original_price || currentProduct.original || currentProduct.price * 1.2);
+          document.getElementById('productDescription').textContent = currentProduct.description || 'Ürün açıklaması';
+          
+          // Handle both emoji and image URL
+          const imageUrl = currentProduct.image_url || currentProduct.image || '🛍️';
+          if (typeof imageUrl === 'string' && imageUrl.startsWith('http')) {
+            document.getElementById('mainImage').innerHTML = `<img src="${imageUrl}" style="width:100%;height:100%;object-fit:cover;">`;
+          } else {
+            document.getElementById('mainImage').textContent = imageUrl;
+          }
+          
+          document.getElementById('categoryDetail').textContent = currentProduct.category || '-';
+          document.getElementById('stockDetail').textContent = currentProduct.stock || '-';
+          document.getElementById('skuDetail').textContent = currentProduct.sku || '-';
+          document.getElementById('categoryBreadcrumb').textContent = currentProduct.category || 'Ürün';
+          
+          const starCount = Math.round(currentProduct.rating || 4);
+          document.getElementById('productRating').textContent = '★'.repeat(starCount) + '☆'.repeat(5 - starCount);
+          document.getElementById('reviewCount').textContent = '(' + (currentProduct.review_count || currentProduct.reviews || 0) + ' yorum)';
+        } catch (error) {
+          console.error('Error loading product:', error);
+          document.getElementById('productName').textContent = 'Ürün yüklenemedi';
+        }
+      }
+
+      function increaseQuantity() {
+        quantity = Math.min(quantity + 1, 10);
+        document.getElementById('quantityInput').value = quantity;
+      }
+
+      function decreaseQuantity() {
+        quantity = Math.max(quantity - 1, 1);
+        document.getElementById('quantityInput').value = quantity;
+      }
+
+      function addToCartDetail() {
+        if (!currentProduct) return;
+        const qty = parseInt(document.getElementById('quantityInput').value);
+        let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        const cartId = currentProduct.id || currentProduct._id;
+        const item = cart.find(i => i.id === cartId);
+        if (item) {
+          item.quantity += qty;
+        } else {
+          cart.push({ 
+            id: cartId, 
+            name: currentProduct.name, 
+            price: currentProduct.price, 
+            quantity: qty 
+          });
+        }
+        localStorage.setItem('cart', JSON.stringify(cart));
+        updateCartBadge();
+        showToast(currentProduct.name + ' sepete eklendi!');
+      }
+
+      function addToWishlist() {
+        if (!currentProduct) return;
+        showToast('❤️ Favorilere eklendi!');
+      }
+
+      function updateCartBadge() {
+        const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+        const badge = document.getElementById('cartBadge');
+        badge.textContent = count > 0 ? count : '';
+      }
+
+      function showToast(message) {
+        const toast = document.createElement('div');
+        toast.textContent = message;
+        toast.style.cssText = 'position:fixed;bottom:30px;right:30px;background:#222;color:#fff;padding:16px 32px;border-radius:8px;z-index:9999;font-size:1.1rem;';
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2000);
+      }
+
+      // Initialize
+      loadProductDetail();
+      updateCartBadge();
+    </script>
+  </body>
+</html>

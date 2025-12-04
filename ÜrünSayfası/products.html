@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ürünler - NANPROTEX</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* Products Page */
+      .page-header {
+        margin-bottom: 32px;
+      }
+
+      .page-title {
+        font-size: 32px;
+        font-weight: 800;
+        margin: 0 0 8px;
+        color: var(--dark);
+      }
+
+      .breadcrumb {
+        font-size: 13px;
+        color: var(--muted);
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .breadcrumb a {
+        color: var(--primary);
+        text-decoration: none;
+      }
+
+      .breadcrumb a:hover {
+        text-decoration: underline;
+      }
+
+      .products-container {
+        display: grid;
+        grid-template-columns: 240px 1fr;
+        gap: 24px;
+      }
+
+      /* Sidebar */
+      .sidebar {
+        background: #fff;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        height: fit-content;
+      }
+
+      .filter-group {
+        margin-bottom: 24px;
+      }
+
+      .filter-group:last-child {
+        margin-bottom: 0;
+      }
+
+      .filter-title {
+        font-weight: 700;
+        font-size: 14px;
+        margin-bottom: 12px;
+        color: var(--dark);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+      }
+
+      .filter-options {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .filter-option {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .filter-option input[type="checkbox"],
+      .filter-option input[type="radio"] {
+        cursor: pointer;
+        width: 16px;
+        height: 16px;
+        accent-color: var(--primary);
+      }
+
+      .filter-option label {
+        cursor: pointer;
+        font-size: 13px;
+        flex: 1;
+      }
+
+      .price-range {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .price-range input {
+        width: 100%;
+        padding: 6px 8px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        font-size: 12px;
+      }
+
+      .clear-filters {
+        width: 100%;
+        padding: 8px;
+        background: transparent;
+        color: var(--primary);
+        border: 1px solid var(--primary);
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 12px;
+      }
+
+      .clear-filters:hover {
+        background: rgba(241, 104, 26, 0.05);
+      }
+
+      /* Main Content */
+      .products-main {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .products-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .products-count {
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .sort-select {
+        padding: 8px 12px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        font-size: 13px;
+        cursor: pointer;
+      }
+
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-bottom: 32px;
+      }
+
+      .product-card {
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+      }
+
+      .product-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+      }
+
+      .product-image {
+        width: 100%;
+        height: 220px;
+        background: #f0f0f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 64px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .product-badge {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        background: var(--primary);
+        color: #fff;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .product-info {
+        padding: 16px;
+      }
+
+      .product-name {
+        font-weight: 600;
+        color: var(--dark);
+        margin: 0 0 8px;
+        font-size: 14px;
+        line-height: 1.4;
+      }
+
+      .product-rating {
+        display: flex;
+        gap: 4px;
+        margin-bottom: 8px;
+        font-size: 12px;
+      }
+
+      .product-rating .stars {
+        color: #ffc107;
+      }
+
+      .product-rating .count {
+        color: var(--muted);
+      }
+
+      .product-price {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+
+      .price-original {
+        text-decoration: line-through;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .price-current {
+        font-weight: 800;
+        color: var(--primary-700);
+        font-size: 18px;
+      }
+
+      .product-card .btn {
+        width: 100%;
+        padding: 10px;
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 13px;
+      }
+
+      .product-card .btn:hover {
+        background: var(--primary-700);
+      }
+
+      .no-products {
+        text-align: center;
+        padding: 60px 20px;
+        color: var(--muted);
+      }
+
+      .no-products-icon {
+        font-size: 64px;
+        margin-bottom: 16px;
+      }
+
+      /* Pagination */
+      .pagination {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 32px;
+      }
+
+      .pagination a,
+      .pagination span {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 13px;
+        text-decoration: none;
+        color: var(--dark);
+      }
+
+      .pagination a:hover {
+        background: var(--primary);
+        color: #fff;
+        border-color: var(--primary);
+      }
+
+      .pagination .active {
+        background: var(--primary);
+        color: #fff;
+        border-color: var(--primary);
+      }
+
+      /* Responsive */
+      @media (max-width: 1024px) {
+        .products-container {
+          grid-template-columns: 1fr;
+        }
+        .sidebar {
+          display: none;
+        }
+        .products-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 620px) {
+        .page-title {
+          font-size: 24px;
+        }
+        .products-grid {
+          grid-template-columns: 1fr;
+        }
+        .products-toolbar {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container top">
+        <div class="brand">
+          <a href="home.html" class="logo">NANPROTEX</a>
+          <span class="tag">Güvenilir Tekstil</span>
+        </div>
+
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+        <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">
+          <span></span>
+        </label>
+
+        <nav class="main-nav">
+          <ul>
+            <li><a href="home.html">Anasayfa</a></li>
+            <li><a href="products.html">Ürünler</a></li>
+            <li><a href="products.html?category=erkek">Erkek</a></li>
+            <li><a href="products.html?category=kadin">Kadın</a></li>
+            <li><a href="products.html?category=cocuk">Çocuk</a></li>
+            <li><a href="contact.html">İletişim</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <form class="search" action="products.html" method="get" role="search">
+            <input type="search" name="q" placeholder="Ürün ara..." />
+          </form>
+          <div class="links">
+            <a href="account.html" class="link">Hesabım</a>
+            <a href="cart.html" class="link">Sepet<span class="badge" id="cartBadge">0</span></a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="page-header">
+        <h1 class="page-title">Ürünler</h1>
+        <div class="breadcrumb">
+          <a href="home.html">Anasayfa</a>
+          <span>/</span>
+          <span>Ürünler</span>
+        </div>
+      </div>
+
+      <div class="products-container">
+        <!-- Sidebar Filters -->
+        <aside class="sidebar">
+          <div class="filter-group">
+            <h3 class="filter-title">Kategori</h3>
+            <div class="filter-options">
+              <div class="filter-option">
+                <input type="radio" id="cat-all" name="category" value="" checked onchange="filterProducts()" />
+                <label for="cat-all">Tümü</label>
+              </div>
+              <div class="filter-option">
+                <input type="radio" id="cat-erkek" name="category" value="erkek" onchange="filterProducts()" />
+                <label for="cat-erkek">Erkek</label>
+              </div>
+              <div class="filter-option">
+                <input type="radio" id="cat-kadin" name="category" value="kadin" onchange="filterProducts()" />
+                <label for="cat-kadin">Kadın</label>
+              </div>
+              <div class="filter-option">
+                <input type="radio" id="cat-cocuk" name="category" value="cocuk" onchange="filterProducts()" />
+                <label for="cat-cocuk">Çocuk</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h3 class="filter-title">Fiyat</h3>
+            <div class="filter-options">
+              <div class="price-range">
+                <input type="number" id="priceMin" placeholder="Min" onchange="filterProducts()" />
+                <span>-</span>
+                <input type="number" id="priceMax" placeholder="Max" onchange="filterProducts()" />
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h3 class="filter-title">Beden</h3>
+            <div class="filter-options">
+              <div class="filter-option">
+                <input type="checkbox" id="size-xs" value="xs" onchange="filterProducts()" />
+                <label for="size-xs">XS</label>
+              </div>
+              <div class="filter-option">
+                <input type="checkbox" id="size-s" value="s" onchange="filterProducts()" />
+                <label for="size-s">S</label>
+              </div>
+              <div class="filter-option">
+                <input type="checkbox" id="size-m" value="m" onchange="filterProducts()" />
+                <label for="size-m">M</label>
+              </div>
+              <div class="filter-option">
+                <input type="checkbox" id="size-l" value="l" onchange="filterProducts()" />
+                <label for="size-l">L</label>
+              </div>
+              <div class="filter-option">
+                <input type="checkbox" id="size-xl" value="xl" onchange="filterProducts()" />
+                <label for="size-xl">XL</label>
+              </div>
+            </div>
+          </div>
+
+          <button class="clear-filters" onclick="clearFilters()">Filtreleri Temizle</button>
+        </aside>
+
+        <!-- Products -->
+        <section class="products-main">
+          <div class="products-toolbar">
+            <div class="products-count">
+              <span id="productCount">0</span> ürün bulundu
+            </div>
+            <select class="sort-select" id="sortBy" onchange="filterProducts()">
+              <option value="popular">Popüler</option>
+              <option value="newest">Yeni Ürünler</option>
+              <option value="price-asc">Fiyat: Düşük → Yüksek</option>
+              <option value="price-desc">Fiyat: Yüksek → Düşük</option>
+              <option value="rating">En Yüksek Puan</option>
+            </select>
+          </div>
+
+          <div class="products-grid" id="productsGrid">
+            <!-- Dinamik olarak yüklenir -->
+          </div>
+
+          <div id="noProducts" class="no-products" style="display: none;">
+            <div class="no-products-icon">🔍</div>
+            <p>Aradığınız ürün bulunamadı.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="col">
+          <h4>Hakkımızda</h4>
+          <p class="muted">NANPROTEX, 30 yıldır kaliteli ve dayanıklı tekstil ürünleriyle müşteri memnuniyetini ön planda tutmuştur.</p>
+        </div>
+        <div class="col">
+          <h4>Müşteri Hizmetleri</h4>
+          <ul>
+            <li><a href="#">S.S.S.</a></li>
+            <li><a href="contact.html">İletişim</a></li>
+            <li><a href="#">İade & Değişim</a></li>
+            <li><a href="#">Kargo Bilgileri</a></li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Bilgi</h4>
+          <ul>
+            <li><a href="privacy.html">Gizlilik Politikası</a></li>
+            <li><a href="terms.html">Kullanım Koşulları</a></li>
+            <li><a href="cookies.html">Cookie Politikası</a></li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Sosyal Medya</h4>
+          <ul>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <small class="muted">© 2025 NANPROTEX. Tüm hakları saklıdır.</small>
+        <small class="muted">KVKK Uyumlu • SSL Korumalı</small>
+      </div>
+    </footer>
+
+    <script>
+      // Ürünler backend'den yüklenecek
+      let allProducts = [];
+      function loadProductsFromAPI() {
+        const grid = document.getElementById('productsGrid');
+        grid.innerHTML = '<div style="padding:40px;text-align:center;">Ürünler yükleniyor...</div>';
+        
+        // Build query params
+        const category = document.querySelector('input[name="category"]:checked').value;
+        const priceMin = document.getElementById('priceMin').value;
+        const priceMax = document.getElementById('priceMax').value;
+        const sortBy = document.getElementById('sortBy').value;
+        
+        let url = 'http://localhost:5000/api/products?limit=50';
+        if (category) url += `&category=${category}`;
+        if (priceMin) url += `&minPrice=${priceMin}`;
+        if (priceMax) url += `&maxPrice=${priceMax}`;
+        if (sortBy) url += `&sortBy=${sortBy}`;
+        
+        fetch(url)
+          .then(res => res.json())
+          .then(data => {
+            allProducts = Array.isArray(data) ? data : (data.products || []);
+            filterProducts();
+          })
+          .catch(err => {
+            console.error('API Error:', err);
+            grid.innerHTML = '<div style="padding:40px;text-align:center;color:red;">Ürünler yüklenemedi</div>';
+          });
+      }
+
+      // Filtrele ve sırala
+      function filterProducts() {
+        displayProducts(allProducts);
+      }
+
+      function displayProducts(products) {
+        const grid = document.getElementById('productsGrid');
+        const noProducts = document.getElementById('noProducts');
+        const count = document.getElementById('productCount');
+
+        count.textContent = products.length;
+
+        if (products.length === 0) {
+          grid.innerHTML = '';
+          noProducts.style.display = 'block';
+          return;
+        }
+
+        noProducts.style.display = 'none';
+        grid.innerHTML = products.map(p => {
+          // MemoryStore veya PostgreSQL formatını destekle
+          const id = p.id || p._id;
+          const price = parseFloat(p.price || 0);
+          const originalPrice = p.original_price || p.originalPrice || (price * 1.5);
+          const discountPercent = p.discount_percent || 0;
+          const rating = parseFloat(p.rating || 0);
+          const reviewCount = p.review_count || p.reviews || 0;
+          const imageUrl = p.image_url || p.image || 'https://via.placeholder.com/300';
+          
+          const starRating = Math.round(rating);
+          const stars = '★'.repeat(starRating) + '☆'.repeat(5 - starRating);
+          
+          return `
+          <div class="product-card">
+            <a href="product-detail.html?id=${id}" style="text-decoration:none;color:inherit;display:block;height:100%;">
+            <div class="product-image">
+              <img src="${imageUrl}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;">
+              ${discountPercent > 0 ? `<div class="product-badge">-%${discountPercent}</div>` : ''}
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">${p.name}</h3>
+              <div class="product-rating">
+                <span class="stars">${stars}</span>
+                <span class="count">(${reviewCount})</span>
+              </div>
+              <div class="product-price">
+                <span class="price-original">₺${originalPrice.toFixed(2)}</span>
+                <span class="price-current">₺${price.toFixed(2)}</span>
+              </div>
+            </div>
+            </a>
+            <button class="btn" onclick="addToCart('${id}', '${p.name}', ${price})">Sepete Ekle</button>
+          </div>
+        `;
+        }).join('');
+      }
+
+      function clearFilters() {
+        document.getElementById('priceMin').value = '';
+        document.getElementById('priceMax').value = '';
+        document.querySelector('input[name="category"][value=""]').checked = true;
+        document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+        document.getElementById('sortBy').value = 'popular';
+        filterProducts();
+      }
+
+      function addToCart(id, name, price) {
+        let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        const item = cart.find(i => i.id === id);
+        if (item) {
+          item.quantity += 1;
+        } else {
+          cart.push({ id, name, price, quantity: 1 });
+        }
+        localStorage.setItem('cart', JSON.stringify(cart));
+        updateCartBadge();
+        // Kullanıcıya profesyonel toast/alert
+        const toast = document.createElement('div');
+        toast.textContent = `${name} sepete eklendi!`;
+        toast.style.position = 'fixed';
+        toast.style.bottom = '30px';
+        toast.style.right = '30px';
+        toast.style.background = '#222';
+        toast.style.color = '#fff';
+        toast.style.padding = '16px 32px';
+        toast.style.borderRadius = '8px';
+        toast.style.zIndex = 9999;
+        toast.style.fontSize = '1.1rem';
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2000);
+      }
+
+      function updateCartBadge() {
+        const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+        document.getElementById('cartBadge').textContent = count;
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+  loadProductsFromAPI();
+  updateCartBadge();
+      });
+    </script>
+
+    <!-- Cookie Consent Manager -->
+    <script src="cookie-consent.js"></script>
+  </body>
+</html>

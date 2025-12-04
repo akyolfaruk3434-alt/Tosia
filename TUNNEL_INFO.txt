@@ -1,0 +1,97 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║                    🔗 NANPROTEX TÜNELİ AÇILDI! 🔗                         ║
+║                                                                            ║
+║                    ARKADAŞINIz BU URL İLE BAĞLANSIN                       ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+✅ Backend Sunucusu: Çalışıyor (Port 5000)
+✅ Tünel Aktif: AÇIK
+✅ Protokol: HTTPS (Güvenli)
+
+════════════════════════════════════════════════════════════════════════════
+
+🌐 ARKADAŞIN KULLANACAĞI URL:
+
+   https://early-apples-give.loca.lt
+
+════════════════════════════════════════════════════════════════════════════
+
+📋 BU URL'DE ERİŞİLEBİLECEKLER:
+
+✅ API Root: /
+✅ API Health: /api/health
+✅ API Docs: /api/docs
+✅ Ürün Listesi: /api/products
+✅ Tüm Endpoints: /api/docs'da
+
+════════════════════════════════════════════════════════════════════════════
+
+🔐 GÜVENLİK:
+
+✅ HTTPS (Şifreli bağlantı)
+✅ Lokal tunnel (Sadece sen ve arkadaş)
+✅ Geçici URL (Tünel kapanana kadar aktif)
+
+════════════════════════════════════════════════════════════════════════════
+
+📱 ARKADAŞ NASIL BAĞLANSIN:
+
+1. Browser'da aç:
+   https://early-apples-give.loca.lt
+
+2. İlk bağlantıda bir uyarı görebilir - 'İzin Ver' butonuna tıkla
+
+3. API'ye erişebilir:
+   https://early-apples-give.loca.lt/api/products
+   https://early-apples-give.loca.lt/api/health
+   https://early-apples-give.loca.lt/api/docs
+
+4. Frontend'i test etmek için hala yerel dosya yollarını kullan
+
+════════════════════════════════════════════════════════════════════════════
+
+⚠️  ÖNEMLİ NOTLAR:
+
+✓ Bu tünel Session'a bağlı (Terminal açık kaldığı sürece aktif)
+✓ Tünel kapanırsa yeni URL verilecek
+✓ Backend sunucusu kapanırsa tünel de kapanır
+✓ Backend sunucusu açık kalmaya devam ediyor ✅
+
+════════════════════════════════════════════════════════════════════════════
+
+🛠️  ARKADAŞINA GÖNDER:
+
+📧 Link: https://early-apples-give.loca.lt
+📧 Mesaj: "NANPROTEX Backend'e bu linkle erişebilirsin. API endpoints'i test edebilirsin."
+
+════════════════════════════════════════════════════════════════════════════
+
+TEST ETMELERİ:
+
+1. Health check:
+   https://early-apples-give.loca.lt/api/health
+
+2. Ürün listesi:
+   https://early-apples-give.loca.lt/api/products
+
+3. API Docs:
+   https://early-apples-give.loca.lt/api/docs
+
+════════════════════════════════════════════════════════════════════════════
+
+🔄 TÜNELİ KAPATMAK İÇİN:
+
+Terminal'de: CTRL + C
+
+🔄 YENİ TÜNEL AÇMAK İÇİN:
+
+Terminal'de: lt --port 5000
+(Yeni URL almış olacaksın)
+
+════════════════════════════════════════════════════════════════════════════
+
+✅ HAZIR! Arkadaşın şu anda bu URL üzerinden sistemine erişebilir!
+
+════════════════════════════════════════════════════════════════════════════

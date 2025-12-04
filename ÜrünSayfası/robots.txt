@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+Disallow: /admin-new.html
+Disallow: /admin.html
+Disallow: /*.json
+
+Sitemap: https://nanprotex.com/sitemap.xml
+
+# Crawl Delay
+Crawl-delay: 1
+
+# User-agents
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /

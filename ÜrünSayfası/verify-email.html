@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>E-posta Doğrulama - NANPROTEX</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .verify-container {
+        max-width: 500px;
+        margin: 80px auto;
+        padding: 40px;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        text-align: center;
+      }
+
+      .verify-icon {
+        font-size: 64px;
+        margin-bottom: 20px;
+      }
+
+      .verify-title {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: var(--dark);
+      }
+
+      .verify-message {
+        font-size: 16px;
+        color: var(--muted);
+        margin-bottom: 30px;
+        line-height: 1.6;
+      }
+
+      .verify-status {
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        font-size: 14px;
+      }
+
+      .verify-status.success {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+      }
+
+      .verify-status.error {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+      }
+
+      .verify-status.loading {
+        background: #e7f3ff;
+        color: #004085;
+        border: 1px solid #b8daff;
+      }
+
+      .verify-button {
+        margin-top: 20px;
+      }
+
+      .verify-button a {
+        display: inline-block;
+        padding: 12px 32px;
+        background: var(--primary);
+        color: #fff;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        transition: background 0.3s;
+      }
+
+      .verify-button a:hover {
+        background: var(--primary-dark);
+      }
+
+      .verify-loader {
+        display: inline-block;
+        width: 40px;
+        height: 40px;
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid var(--primary);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 20px auto;
+      }
+
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="verify-container">
+      <div class="verify-icon">✉️</div>
+      <h1 class="verify-title">E-posta Doğrulama</h1>
+      <p class="verify-message">E-postanız doğrulanıyor...</p>
+      
+      <div class="verify-loader"></div>
+      <div id="verifyStatus" class="verify-status loading">
+        Lütfen bekleyin...
+      </div>
+
+      <div id="verifyAction"></div>
+    </div>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', async () => {
+        const params = new URLSearchParams(window.location.search);
+        const token = params.get('token');
+        const statusDiv = document.getElementById('verifyStatus');
+        const actionDiv = document.getElementById('verifyAction');
+
+        if (!token) {
+          statusDiv.className = 'verify-status error';
+          statusDiv.textContent = '❌ Doğrulama linki bulunamadı.';
+          actionDiv.innerHTML = '<div class="verify-button"><a href="/account.html">Hesabıma Dön</a></div>';
+          return;
+        }
+
+        try {
+          const response = await fetch('http://localhost:5000/api/auth/verify-email', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ token })
+          });
+
+          const data = await response.json();
+
+          if (response.ok) {
+            statusDiv.className = 'verify-status success';
+            statusDiv.textContent = '✅ ' + data.message;
+            actionDiv.innerHTML = '<div class="verify-button"><a href="/account.html">Giriş Yap</a></div>';
+            // Auto redirect after 3 seconds
+            setTimeout(() => {
+              window.location.href = '/account.html';
+            }, 3000);
+          } else {
+            statusDiv.className = 'verify-status error';
+            statusDiv.textContent = '❌ ' + (data.message || 'Doğrulama başarısız oldu');
+            actionDiv.innerHTML = `
+              <div class="verify-button">
+                <a href="/account.html">Geri Dön</a>
+              </div>
+            `;
+          }
+        } catch (error) {
+          statusDiv.className = 'verify-status error';
+          statusDiv.textContent = '❌ Bir hata oluştu: ' + error.message;
+          actionDiv.innerHTML = '<div class="verify-button"><a href="/account.html">Geri Dön</a></div>';
+        }
+      });
+    </script>
+  </body>
+</html>

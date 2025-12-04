@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NANPROTEX - Admin Paneli</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* Admin Panel */
+      body.admin-page {
+        background: #f0f2f5;
+      }
+
+      .admin-wrapper {
+        display: grid;
+        grid-template-columns: 240px 1fr;
+        min-height: 100vh;
+      }
+
+      .admin-sidebar {
+        background: var(--primary);
+        color: #fff;
+        padding: 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+
+      .admin-logo {
+        font-weight: 800;
+        font-size: 16px;
+        margin-bottom: 32px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .admin-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .admin-nav-item {
+        padding: 10px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        text-decoration: none;
+        color: #fff;
+        font-weight: 500;
+        font-size: 13px;
+        transition: all 0.3s ease;
+      }
+
+      .admin-nav-item:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .admin-nav-item.active {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .admin-nav-item span {
+        margin-right: 8px;
+      }
+
+      .admin-content {
+        padding: 24px;
+      }
+
+      .admin-header {
+        background: #fff;
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 24px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+
+      .admin-header h1 {
+        margin: 0 0 4px;
+        font-size: 24px;
+        color: var(--dark);
+      }
+
+      .admin-header p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .admin-section {
+        display: none;
+      }
+
+      .admin-section.active {
+        display: block;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      .stat-box {
+        background: #fff;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+
+      .stat-label {
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+
+      .stat-value {
+        font-size: 32px;
+        font-weight: 800;
+        color: var(--primary);
+      }
+
+      /* Forms and Tables */
+      .form-section {
+        background: #fff;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        margin-bottom: 24px;
+      }
+
+      .form-title {
+        font-size: 16px;
+        font-weight: 800;
+        margin: 0 0 16px;
+        color: var(--dark);
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      .form-group {
+        grid-column: 1 / -1;
+      }
+
+      .form-group.half {
+        grid-column: span 1;
+      }
+
+      .form-group label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: var(--dark);
+        font-size: 13px;
+      }
+
+      .form-group input,
+      .form-group textarea,
+      .form-group select {
+        width: 100%;
+        padding: 8px 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 13px;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus,
+      .form-group select:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(241, 104, 26, 0.1);
+      }
+
+      .form-group textarea {
+        resize: vertical;
+        min-height: 80px;
+      }
+
+      .btn-group {
+        display: flex;
+        gap: 8px;
+      }
+
+      .btn {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 13px;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: #fff;
+      }
+
+      .btn-primary:hover {
+        background: var(--primary-700);
+      }
+
+      .btn-secondary {
+        background: #f0f0f0;
+        color: var(--dark);
+      }
+
+      .btn-secondary:hover {
+        background: #e0e0e0;
+      }
+
+      .btn-danger {
+        background: #dc3545;
+        color: #fff;
+      }
+
+      .btn-danger:hover {
+        background: #c82333;
+      }
+
+      .btn-small {
+        padding: 6px 12px;
+        font-size: 12px;
+      }
+
+      /* Tables */
+      .data-table {
+        width: 100%;
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+
+      .data-table table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .data-table thead {
+        background: #f9f9f9;
+        border-bottom: 2px solid var(--border);
+      }
+
+      .data-table th {
+        padding: 12px;
+        text-align: left;
+        font-weight: 700;
+        font-size: 13px;
+        color: var(--dark);
+      }
+
+      .data-table td {
+        padding: 12px;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+      }
+
+      .data-table tbody tr:hover {
+        background: #f9f9f9;
+      }
+
+      .data-table tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      .status-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 16px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .status-pending {
+        background: #fff3cd;
+        color: #856404;
+      }
+
+      .status-processing {
+        background: #cfe2ff;
+        color: #084298;
+      }
+
+      .status-shipped {
+        background: #d1e7dd;
+        color: #0f5132;
+      }
+
+      .status-delivered {
+        background: #d4edda;
+        color: #155724;
+      }
+
+      .status-cancelled {
+        background: #f8d7da;
+        color: #721c24;
+      }
+
+      .message {
+        padding: 12px 16px;
+        border-radius: 8px;
+        margin-bottom: 16px;
+        font-size: 13px;
+        display: none;
+      }
+
+      .message.success {
+        background: #d4edda;
+        color: #155724;
+        display: block;
+      }
+
+      .message.error {
+        background: #f8d7da;
+        color: #721c24;
+        display: block;
+      }
+
+      .message.info {
+        background: #cfe2ff;
+        color: #084298;
+        display: block;
+      }
+
+      .back-link {
+        display: inline-block;
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 20px;
+      }
+
+      .back-link:hover {
+        text-decoration: underline;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 40px 20px;
+        color: var(--muted);
+      }
+
+      .empty-icon {
+        font-size: 48px;
+        margin-bottom: 12px;
+      }
+
+      /* Responsive */
+      @media (max-width: 920px) {
+        .admin-wrapper {
+          grid-template-columns: 1fr;
+        }
+
+        .admin-sidebar {
+          display: none;
+        }
+
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 620px) {
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .data-table {
+          font-size: 12px;
+        }
+
+        .data-table th,
+        .data-table td {
+          padding: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body class="admin-page">
+    <div class="admin-wrapper">
+      <!-- Sidebar -->
+      <aside class="admin-sidebar">
+        <div class="admin-logo">📊 ADMIN</div>
+        <nav class="admin-nav">
+          <a href="home.html" class="admin-nav-item">
+            <span>⏪</span> Siteye Dön
+          </a>
+          <div class="admin-nav-item active" onclick="switchSection('dashboard')">
+            <span>📈</span> Gösterge Paneli
+          </div>
+          <div class="admin-nav-item" onclick="switchSection('products')">
+            <span>📦</span> Ürünler
+          </div>
+          <div class="admin-nav-item" onclick="switchSection('orders')">
+            <span>🛒</span> Siparişler
+          </div>
+          <div class="admin-nav-item" onclick="switchSection('customers')">
+            <span>👥</span> Müşteriler
+          </div>
+          <div class="admin-nav-item" onclick="switchSection('messages')">
+            <span>💬</span> Mesajlar
+          </div>
+          <div class="admin-nav-item" onclick="switchSection('analytics')">
+            <span>📊</span> Analitikler
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Content -->
+      <main class="admin-content">
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="admin-section active">
+          <div class="admin-header">
+            <h1>Gösterge Paneli</h1>
+            <p>Sisteminizi yönetin ve istatistikleri izleyin</p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-label">Günlük Satış</div>
+              <div class="stat-value">₺12,450</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Aylık Satış</div>
+              <div class="stat-value">₺284,500</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Toplam Siparişler</div>
+              <div class="stat-value" id="totalOrders">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Toplam Müşteriler</div>
+              <div class="stat-value" id="totalCustomers">0</div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h2 class="form-title">Son Siparişler</h2>
+            <div class="data-table">
+              <table id="recentOrdersTable">
+                <thead>
+                  <tr>
+                    <th>Sipariş #</th>
+                    <th>Müşteri</th>
+                    <th>Tarih</th>
+                    <th>Tutar</th>
+                    <th>Durum</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="5" style="text-align: center; padding: 40px;">Henüz sipariş yok</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Products Section -->
+        <div id="products" class="admin-section">
+          <div class="admin-header">
+            <h1>Ürün Yönetimi</h1>
+            <p>Ürünlerinizi ekleyin, düzenleyin veya silin</p>
+          </div>
+
+          <div class="form-section">
+            <h2 class="form-title">Yeni Ürün Ekle</h2>
+            <div id="productMessage" class="message"></div>
+
+            <form onsubmit="addProduct(event)" class="form-grid">
+              <div class="form-group">
+                <label>Ürün Adı</label>
+                <input type="text" id="prodName" required />
+              </div>
+              <div class="form-group half">
+                <label>Kategori</label>
+                <select id="prodCategory" required>
+                  <option>Erkek</option>
+                  <option>Kadın</option>
+                  <option>Çocuk</option>
+                </select>
+              </div>
+              <div class="form-group half">
+                <label>SKU</label>
+                <input type="text" id="prodSku" />
+              </div>
+              <div class="form-group">
+                <label>Açıklama</label>
+                <textarea id="prodDesc"></textarea>
+              </div>
+              <div class="form-group half">
+                <label>Orijinal Fiyat (₺)</label>
+                <input type="number" id="prodOriginal" step="0.01" required />
+              </div>
+              <div class="form-group half">
+                <label>Satış Fiyatı (₺)</label>
+                <input type="number" id="prodPrice" step="0.01" required />
+              </div>
+              <div class="form-group half">
+                <label>Stok</label>
+                <input type="number" id="prodStock" min="0" required />
+              </div>
+              <div class="form-group half">
+                <label>Puan (0-5)</label>
+                <input type="number" id="prodRating" min="0" max="5" step="0.1" value="4.5" />
+              </div>
+              <div class="btn-group">
+                <button type="submit" class="btn btn-primary">Ürün Ekle</button>
+                <button type="reset" class="btn btn-secondary">Temizle</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="form-section">
+            <h2 class="form-title">Ürün Listesi</h2>
+            <div class="data-table">
+              <table id="productsTable">
+                <thead>
+                  <tr>
+                    <th>Ürün Adı</th>
+                    <th>Kategori</th>
+                    <th>Fiyat</th>
+                    <th>Stok</th>
+                    <th>İşlem</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="5" style="text-align: center; padding: 40px;">Henüz ürün yok</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Orders Section -->
+        <div id="orders" class="admin-section">
+          <div class="admin-header">
+            <h1>Sipariş Yönetimi</h1>
+            <p>Tüm siparişleri yönetin ve takip edin</p>
+          </div>
+
+          <div class="form-section">
+            <h2 class="form-title">Siparişler</h2>
+            <div class="data-table">
+              <table id="ordersTable">
+                <thead>
+                  <tr>
+                    <th>Sipariş No</th>
+                    <th>Müşteri</th>
+                    <th>E-posta</th>
+                    <th>Tutar</th>
+                    <th>Durum</th>
+                    <th>Tarih</th>
+                    <th>İşlem</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="7" style="text-align: center; padding: 40px;">Henüz sipariş yok</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customers Section -->
+        <div id="customers" class="admin-section">
+          <div class="admin-header">
+            <h1>Müşteri Yönetimi</h1>
+            <p>Müşteri bilgilerini yönetin</p>
+          </div>
+
+          <div class="form-section">
+            <h2 class="form-title">Müşteri Listesi</h2>
+            <div class="data-table">
+              <table id="customersTable">
+                <thead>
+                  <tr>
+                    <th>Adı Soyadı</th>
+                    <th>E-posta</th>
+                    <th>Telefon</th>
+                    <th>Siparış Sayısı</th>
+                    <th>Toplam Harcama</th>
+                    <th>Kayıt Tarihi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="6" style="text-align: center; padding: 40px;">Henüz müşteri yok</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Messages Section -->
+        <div id="messages" class="admin-section">
+          <div class="admin-header">
+            <h1>İletişim Mesajları</h1>
+            <p>Müşterilerden gelen mesajları görüntüleyin</p>
+          </div>
+
+          <div class="form-section">
+            <h2 class="form-title">Yeni Mesajlar</h2>
+            <div id="messagesList"></div>
+          </div>
+        </div>
+
+        <!-- Analytics Section -->
+        <div id="analytics" class="admin-section">
+          <div class="admin-header">
+            <h1>Analitikler</h1>
+            <p>Satış ve ziyaretçi analitiklerini inceleyiniz</p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-label">Aylık Ziyaretçi</div>
+              <div class="stat-value">24,580</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Dönüşüm Oranı</div>
+              <div class="stat-value">3.2%</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Ortalama Sipariş</div>
+              <div class="stat-value">₺385</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Müşteri Memnuniyeti</div>
+              <div class="stat-value">4.6★</div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h2 class="form-title">En Popüler Ürünler</h2>
+            <div class="data-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Ürün</th>
+                    <th>Satış Sayısı</th>
+                    <th>Gelir</th>
+                    <th>Puan</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Premium Pamuk Tişört</td>
+                    <td>124</td>
+                    <td>₺24,780</td>
+                    <td>4.8★</td>
+                  </tr>
+                  <tr>
+                    <td>Spor Şort</td>
+                    <td>98</td>
+                    <td>₺14,700</td>
+                    <td>4.5★</td>
+                  </tr>
+                  <tr>
+                    <td>Forma Seti</td>
+                    <td>67</td>
+                    <td>₺16,750</td>
+                    <td>4.9★</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      function switchSection(sectionId) {
+        // Hide all sections
+        document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.admin-nav-item').forEach(i => i.classList.remove('active'));
+
+        // Show selected section
+        document.getElementById(sectionId).classList.add('active');
+        event.target.classList.add('active');
+
+        // Load data
+        if (sectionId === 'orders') loadOrders();
+        if (sectionId === 'customers') loadCustomers();
+        if (sectionId === 'messages') loadMessages();
+        if (sectionId === 'products') loadProducts();
+      }
+
+      function addProduct(event) {
+        event.preventDefault();
+        const product = {
+          name: document.getElementById('prodName').value,
+          category: document.getElementById('prodCategory').value,
+          sku: document.getElementById('prodSku').value,
+          description: document.getElementById('prodDesc').value,
+          original_price: parseFloat(document.getElementById('prodOriginal').value),
+          price: parseFloat(document.getElementById('prodPrice').value),
+          stock: parseInt(document.getElementById('prodStock').value),
+          rating: parseFloat(document.getElementById('prodRating').value)
+        };
+
+        // Send to Backend API
+        fetch('http://localhost:5000/api/admin/products', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + (localStorage.getItem('token') || '')
+          },
+          body: JSON.stringify(product)
+        })
+        .then(res => res.json())
+        .then(data => {
+          if (data.success) {
+            document.getElementById('productMessage').textContent = 'Ürün başarıyla eklendi!';
+            document.getElementById('productMessage').className = 'message success';
+            event.target.reset();
+            loadProducts();
+          } else {
+            document.getElementById('productMessage').textContent = 'Hata: ' + (data.message || 'Ürün eklenemedi');
+            document.getElementById('productMessage').className = 'message error';
+          }
+        })
+        .catch(err => {
+          console.error('Error:', err);
+          document.getElementById('productMessage').textContent = 'Hata: Backend\'e bağlanılamıyor';
+          document.getElementById('productMessage').className = 'message error';
+        });
+
+        setTimeout(() => {
+          document.getElementById('productMessage').className = 'message';
+        }, 3000);
+      }
+
+      function loadProducts() {
+        const tbody = document.querySelector('#productsTable tbody');
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 40px;">Yükleniyor...</td></tr>';
+        fetch('http://localhost:5000/api/products', {
+          headers: { 'Authorization': 'Bearer ' + (localStorage.getItem('token') || '') }
+        })
+          .then(res => res.json())
+          .then(data => {
+            const products = Array.isArray(data) ? data : (data.products || []);
+            if (products.length === 0) {
+              tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 40px;">Henüz ürün yok</td></tr>';
+              return;
+            }
+            tbody.innerHTML = products.map(p => `
+              <tr>
+                <td>${p.name}</td>
+                <td>${p.category || '-'}</td>
+                <td>₺${p.price}</td>
+                <td>${p.stock}</td>
+                <td>
+                  <button class="btn btn-small btn-secondary">Düzenle</button>
+                  <button class="btn btn-small btn-danger" onclick="deleteProduct('${p._id}')">Sil</button>
+                </td>
+              </tr>
+            `).join('');
+          })
+          .catch(() => {
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 40px; color: red;">Ürünler yüklenemedi</td></tr>';
+          });
+      }
+
+      function deleteProduct(id) {
+        if (confirm('Ürünü silmek istediğinizden emin misiniz?')) {
+          let products = JSON.parse(localStorage.getItem('adminProducts') || '[]');
+          products = products.filter(p => p.id !== id);
+          localStorage.setItem('adminProducts', JSON.stringify(products));
+          loadProducts();
+        }
+      }
+
+      function loadOrders() {
+        const tbody = document.querySelector('#ordersTable tbody');
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 40px;">Yükleniyor...</td></tr>';
+        fetch('http://localhost:5000/api/orders', {
+          headers: { 'Authorization': 'Bearer ' + (localStorage.getItem('token') || '') }
+        })
+          .then(res => res.json())
+          .then(data => {
+            const orders = Array.isArray(data) ? data : (data.orders || []);
+            if (orders.length === 0) {
+              tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 40px;">Henüz sipariş yok</td></tr>';
+              return;
+            }
+            tbody.innerHTML = orders.map(o => `
+              <tr>
+                <td>#${o._id || o.id}</td>
+                <td>${o.customerName || '-'}</td>
+                <td>${o.email || '-'}</td>
+                <td>₺${o.total || '-'}</td>
+                <td><span class="status-badge status-${o.status}">${o.status}</span></td>
+                <td>${o.date ? new Date(o.date).toLocaleDateString('tr-TR') : '-'}</td>
+                <td>
+                  <button class="btn btn-small btn-secondary">Düzenle</button>
+                </td>
+              </tr>
+            `).join('');
+          })
+          .catch(() => {
+            tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 40px; color: red;">Siparişler yüklenemedi</td></tr>';
+          });
+      }
+
+      function loadCustomers() {
+        const tbody = document.querySelector('#customersTable tbody');
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 40px;">Yükleniyor...</td></tr>';
+        fetch('http://localhost:5000/api/users', {
+          headers: { 'Authorization': 'Bearer ' + (localStorage.getItem('token') || '') }
+        })
+          .then(res => res.json())
+          .then(data => {
+            const users = Array.isArray(data) ? data : (data.users || []);
+            if (users.length === 0) {
+              tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 40px;">Henüz müşteri yok</td></tr>';
+              document.getElementById('totalCustomers').textContent = '0';
+              return;
+            }
+            tbody.innerHTML = users.map(u => `
+              <tr>
+                <td>${u.name}</td>
+                <td>${u.email}</td>
+                <td>${u.phone || '-'}</td>
+                <td>${u.orderCount || '-'}</td>
+                <td>₺${u.totalSpent || '-'}</td>
+                <td>${u.joinDate ? new Date(u.joinDate).toLocaleDateString('tr-TR') : '-'}</td>
+              </tr>
+            `).join('');
+            document.getElementById('totalCustomers').textContent = users.length;
+          })
+          .catch(() => {
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 40px; color: red;">Müşteriler yüklenemedi</td></tr>';
+            document.getElementById('totalCustomers').textContent = '0';
+          });
+      }
+
+      function loadMessages() {
+        const messages = JSON.parse(localStorage.getItem('contactMessages') || '[]');
+        const container = document.getElementById('messagesList');
+
+        if (messages.length === 0) {
+          container.innerHTML = '<div class="empty-state"><p>Henüz mesaj yok</p></div>';
+          return;
+        }
+
+        container.innerHTML = messages.slice().reverse().map(m => `
+          <div class="form-section" style="margin-bottom: 16px;">
+            <h3 style="margin: 0 0 8px; font-size: 14px;">${m.name} (${m.subject})</h3>
+            <p style="margin: 0 0 8px; font-size: 12px; color: var(--muted);">${m.email} • ${new Date(m.date).toLocaleDateString('tr-TR')}</p>
+            <p style="margin: 0; color: var(--dark);">${m.message}</p>
+          </div>
+        `).join('');
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        loadProducts();
+        document.getElementById('totalOrders').textContent = '0';
+        document.getElementById('totalCustomers').textContent = '0';
+      });
+    </script>
+
+    <!-- Cookie Consent Manager -->
+    <script src="cookie-consent.js"></script>
+  </body>
+</html>
